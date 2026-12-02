@@ -93,14 +93,15 @@ public class CozinhaEscura {
     }
 
     public static void pegouNaoPegou(int escolha, int tempoRato, int ingredientes, char cozinha[][], char cozinha2[][],
-            int novoIngredAlt, int novoIngredLarg, boolean buzina, double tempoAgora) {
+            int novoIngredAlt, int novoIngredLarg, boolean buzina, double tempoAgora, double tempoPassado) {
 
         if (escolha == 1) {
             tempoRato = 3;
             tempoAgora = BibliotecaTCA.segundosPassados();
             imprimir("Aperte 1 pra pegar de volta!");
             BibliotecaTCA.esperarTecla();
-            if (BibliotecaTCA.segundosPassados() - tempoAgora >= tempoRato) {
+            tempoPassado = BibliotecaTCA.segundosPassados();
+            if (tempoPassado - tempoAgora >= tempoRato) {
                 ingredientes--;
                 cozinha2[y][x] = '.';
                 novoIngredLarg = OBJETOS.nextInt(50);
@@ -137,6 +138,7 @@ public class CozinhaEscura {
         int novoIngredLarg = 0;
         int escolha = 0;
         double tempoAgora = 0;
+        double tempoPassado = 0;
 
         imprimir(
                 "[0;37m [0;35m▄▓▓▓▓▓[0;37m   [0;35m▄▓▓▓▄[0;37m   [0;35m▓▓▓▓▓▄[0;37m   [0;35m▓▓▓[0;37m  [0;35m▓▓▓▓▓▄[0;37m   [0;35m▓▓▓[0;37m  [0;35m▓▓[0;37m   [0;35m▄▓▓▓▄[0;37m         [0;35m▄▓▓▓▓▓[0;37m   [0;35m▄▓▓▓▓▓[0;37m   [0;35m▄▓▓▓▓▓[0;37m  [0;35m▓▓▓[0;37m  [0;35m▓▓[0;37m  [0;35m▓▓▓▓▓▄[0;37m    [0;35m▄▓▓▓▄[0;37m  [0m\n"
@@ -347,7 +349,7 @@ public class CozinhaEscura {
                     }
                     escolha = Integer.parseInt("" + (char) t);
                     pegouNaoPegou(escolha, tecla, ingredientes, cozinha, cozinha2, novoIngredAlt, novoIngredLarg,
-                            buzina, tempoAgora);
+                            buzina, tempoAgora, tempoPassado);
                 }
             }
         }
