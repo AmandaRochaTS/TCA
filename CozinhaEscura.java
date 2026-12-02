@@ -201,12 +201,10 @@ public class CozinhaEscura {
                                                                              *%%%@+""");
 
         lanche = lerValorInteiro();
-        // Lógica do jogo (desenhar a tela)
         BibliotecaTCA.limparTela();
         preencherCozinha(cozinha);
         preencherCozinha(cozinha2);
-        // Controla a velocidade do jogo
-        BibliotecaTCA.esperar(100); // espera 100 milissegundos -> 0,1 segundo
+        BibliotecaTCA.esperar(100);
 
         switch (lanche) {
             case 1:
@@ -215,7 +213,7 @@ public class CozinhaEscura {
                 colocarIngredientes(cozinha, ingredTotal);
                 colocarRatos(cozinha, cozinha2, 65);
                 imprimir("Você tem 40 segundos para pegar 4 ingredientes!");
-                BibliotecaTCA.iniciarCronometro(); // cronômetro começa a contar
+                BibliotecaTCA.iniciarCronometro();
 
                 break;
             case 2:
@@ -243,13 +241,13 @@ public class CozinhaEscura {
                 break;
         }
 
-        BibliotecaTCA.esperar(1000); // espera 1 segundo pra começar o jogo
+        BibliotecaTCA.esperar(1000);
         BibliotecaTCA.limparTela();
         System.out.println("Mova o personagem H com W, A, S, D. Aperte alguma tecla para iniciar e ESC para sair");
 
         while (true) {
 
-            if (BibliotecaTCA.segundosPassados() >= tempoLimite) { // se o tempo acabar
+            if (BibliotecaTCA.segundosPassados() >= tempoLimite) {
                 BibliotecaTCA.limparTela();
                 imprimir(
                         """
@@ -264,8 +262,7 @@ public class CozinhaEscura {
                 BibliotecaTCA.esperarTecla();
                 return;
             }
-
-            // Lógica para detectar o movimento
+            
             if (BibliotecaTCA.pressionouTecla()) {
                 int tecla = BibliotecaTCA.obtemTeclaPressionada();
                 switch (tecla) {
